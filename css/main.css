@@ -1,0 +1,263 @@
+@font-face {
+    font-family: "nudista-regular";
+    src: url("/fonts/nudista-reular.woff");
+}
+
+@font-face {
+    font-family: "nudista-semibold";
+    src: url("/fonts/nudista-semiold.woff");
+}
+
+@font-face {
+    font-family: "nudista-bold";
+    src: url("/fonts/nudista-bold.woff");
+}
+
+:root {
+    --bg-color: hsl(250, 27%, 19%);
+    --panel-color: hsl(250, 27%, 16%);
+    --field-color: hsl(250, 27%, 13%);
+    --border-color: hsl(251, 27%, 8%);
+    --accent-color: #5555ed;
+    --accent-hover: #4141db;
+    --text-color: #fff;
+    --muted-color: #aaa6bd;
+    --font-fam: "nudista-regular", sans-serif;
+    --poster-scale: .63;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+
+body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-fam);
+    padding: 40px;
+}
+
+#editor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Form panel */
+
+#poster-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 440px;
+    flex-shrink: 0;
+    padding: 30px;
+    background: var(--panel-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgb(0 0 0 / 15%);
+}
+
+#poster-form h2 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.form-description {
+    margin: -12px 0 5px;
+    color: var(--muted-color);
+    font-size: 14px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group > label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input,
+select,
+button {
+    font: inherit;
+}
+
+input,
+select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    color: var(--text-color);
+    background: var(--field-color);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgb(85 85 237 / 15%);
+}
+
+input::placeholder {
+    color: #777387;
+}
+
+select {
+    cursor: pointer;
+}
+
+.kind-inputs {
+    display: flex;
+    gap: 8px;
+}
+
+.kind-inputs > * {
+    flex: 1;
+}
+
+.date-inputs {
+    display: flex;
+    gap: 12px;
+}
+
+.date-inputs > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.date-inputs label {
+    color: var(--muted-color);
+    font-size: 13px;
+}
+
+/* Image dropzone */
+
+#dropzone {
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    color: var(--muted-color);
+    text-align: center;
+    background: var(--field-color);
+    border: 2px dashed #514b6b;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+}
+
+#dropzone:hover,
+#dropzone.dragover {
+    border-color: var(--accent-color);
+    background: hsl(250, 27%, 17%);
+}
+
+.dropzone-icon {
+    font-size: 30px;
+    color: var(--accent-color);
+}
+
+#dropzoneInfo {
+    color: #858096;
+    font-size: 12px;
+}
+
+#fileInput {
+    display: none;
+}
+
+/* Submit button */
+
+#generate-button {
+    margin-top: 5px;
+    padding: 14px;
+    color: white;
+    font-weight: 700;
+    background: var(--accent-color);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+#generate-button:hover {
+    background: var(--accent-hover);
+}
+
+#generate-button:active {
+    transform: scale(.98);
+}
+
+/* Poster preview */
+
+#poster-wrapper {
+    width: calc(21cm * var(--poster-scale));
+    height: calc(29.7cm * var(--poster-scale));
+    flex-shrink: 0;
+    position: relative;
+}
+
+#poster-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 21cm;
+    height: 29.7cm;
+    transform: scale(var(--poster-scale));
+    transform-origin: top left;
+}
+
+/* Responsive layout *//* Responsive layout */
+
+
+@media (max-width: 1000px) {
+    body {
+        padding: 25px;
+    }
+
+    #editor {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #poster-form {
+        width: min(100%, 500px);
+    }
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 15px;
+    }
+
+    #poster-form {
+        padding: 22px;
+    }
+
+    .date-inputs {
+        flex-direction: column;
+    }
+}

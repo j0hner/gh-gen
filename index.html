@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>GoHigher Plakáty</title>
+    <link rel='stylesheet' href='css/main.css'>
+    <link rel="stylesheet" href="css/poster.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.3/html2pdf.bundle.min.js"></script>
+
+    <script src="js/caching.js" defer></script>
+    <script src="js/dropzone.js" defer></script>
+    <script src="js/form-control.js" defer></script>
+</head>
+<body>
+    <div id="editor">
+        <form id="poster-form">
+            <h2>Vytvoření plakátu</h2>
+
+            <div class="form-group">
+                <label for="name">Název akce</label>
+                <input type="text" id="name" name="name" value="Název">
+            </div>
+
+            <div class="form-group">
+                <label for="location">Místo konání</label>
+                <input type="text" name="location" id="location" value="Místo">
+            </div>
+
+            <div class="form-group">
+                <label for="kind">Druh akce</label>
+                <div class="kind-inputs">
+                    <select name="kind" id="kind">
+                        <option value="Inspirace">Inspirace</option>
+                        <option value="Exkurze">Exkurze</option>
+                        <option value="Setkání">Setkání</option>
+                        <option value="">Vlastní</option>
+                    </select>
+
+                    <input
+                        type="text"
+                        name="ownKind"
+                        id="own-kind"
+                        placeholder="Vlastní druh"
+                        hidden
+                        disabled
+                    >
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Datum konání</label>
+
+                <div class="date-inputs">
+                    <div>
+                        <label for="start-date">Od</label>
+                        <input type="date" name="startDate" id="start-date" value="2027-01-01">
+                    </div>
+
+                    <div>
+                        <label for="end-date">Do (nepovinné)</label>
+                        <input type="date" name="endDate" id="end-date">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="dropzone">Obrázek na pozadí</label>
+
+                <label for="fileInput" id="dropzone">
+                    <span class="dropzone-icon">↥</span>
+                    <span>Sem přetáhněte obrázek nebo klikněte pro výběr.</span>
+
+                    <input type="file" name="image" id="fileInput" accept="image/*">
+
+                    <span id="dropzoneInfo">Nebyl vybrán žádný soubor</span>
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label for="url">Adresa přihlašovacího formuláře</label>
+                <input
+                    type="url"
+                    name="url"
+                    id="url"
+                    placeholder="https://docs.google.com/forms/..."
+                   
+                >
+            </div>
+
+            <button type="submit" id="generate-button" onclick="window.print()">
+                Vygenerovat PDF
+            </button>
+        </form>
+
+        <div id="poster-wrapper">
+            <div id="poster-preview">
+                <img src="images/checker.svg" id="poster-bg">
+                <img src="images/gh-logo.png" id="poster-logo">
+                
+                <div id="poster-gradient">
+                    <p id="poster-kind"></p>
+                    <p id="poster-institution"></p>
+                    <p id="poster-location"></p>
+                    <p id="poster-date"></p>
+                    <div id="qr-container">
+                        <img src="images/arrow.svg" class="arrow" id="arrow-left">
+                        <div id="qr"></div>
+                        <img src="images/arrow.svg" class="arrow" id="arrow-right">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+</body>
+</html>

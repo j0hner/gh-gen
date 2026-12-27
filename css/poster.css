@@ -1,0 +1,255 @@
+
+#poster-wrapper {
+    width: calc(21cm * var(--poster-scale));
+    height: calc(29.7cm * var(--poster-scale));
+
+    flex-shrink: 0;
+    position: relative;
+
+    margin: 20px;
+}
+
+#poster-preview {
+    transform: scale(var(--poster-scale));
+    transform-origin: top left;
+
+    overflow: hidden;
+    width: 21cm;
+    height: 29.7cm;
+
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 20px;
+}
+
+#poster-bg {
+    height: 29.7cm;
+    z-index: 0;
+}
+
+#poster-gradient {
+    position: absolute;
+    height: 29.7cm;
+    width: 21cm;
+    
+    background: linear-gradient(0deg,rgba(0, 154, 68, 0.8) 0%, rgba(0, 54, 95, 0.8) 100%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+    z-index: 1;
+}
+
+#poster-logo {
+    --margin: 40px;
+
+    z-index: 2;
+    position: absolute;
+    top: var(--margin);
+    left: var(--margin);
+
+    width: 300px;
+}
+
+#poster-text {
+    position: absolute;
+    z-index: 2;
+}
+
+p {
+    text-align: center;
+}
+
+#poster-institution {
+    font-size: 58pt;
+    font-family: nudista-bold;
+
+    margin: 0;
+    margin-bottom: 10px;
+}
+
+#poster-kind {
+    font-size: 36pt;
+    font-family: nudista-regular;
+    margin: 0;
+}
+
+#poster-location {
+    font-size: 30pt;
+    margin: 0;
+    margin-bottom: 10px;
+    font-family: nudista-semibold;
+}
+
+#poster-date {
+    font-size: 25pt;
+    margin: 0;
+    font-family: nudista-regular;
+}
+
+#qr-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    margin-top: 100px;
+}
+
+#qr {
+    width: 300px;
+    height: 300px;
+    background-color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 20px;
+}
+
+#qr > img {
+    width: 250px;
+    height: 250px;
+}
+
+.arrow {
+    width: 73px;
+    height: 81px;
+}
+
+#arrow-right {
+    transform: rotate(-90deg);
+}
+
+#arrow-left {
+    transform: rotate(90deg);
+}
+
+/* PDF layout */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    html,
+    body {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        background: white !important;
+    }
+
+    body {
+        display: block !important;
+    }
+
+    /* Hide the editor and everything except the poster */
+    body * {
+        visibility: hidden !important;
+    }
+
+    #poster-wrapper,
+    #poster-wrapper * {
+        visibility: visible !important;
+    }
+
+    /* Remove the preview scaling and wrapper sizing */
+    #poster-wrapper {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+
+        width: 210mm !important;
+        height: 297mm !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        flex: none !important;
+        transform: none !important;
+        overflow: hidden !important;
+    }
+
+    /* Actual A4 poster */
+    #poster-preview {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+
+        width: 210mm !important;
+        height: 297mm !important;
+
+        transform: none !important;
+        transform-origin: top left !important;
+
+        margin: 0 !important;
+        padding: 0 !important;
+
+        overflow: hidden !important;
+        border-radius: 0 !important;
+
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* Background image */
+    #poster-bg {
+        height: 297mm !important;
+        max-height: none !important;
+        width: auto !important;
+        max-width: none !important;
+
+        object-fit: cover !important;
+    }
+
+    /* Gradient overlay */
+    #poster-gradient {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+
+        width: 210mm !important;
+        height: 297mm !important;
+
+        border-radius: 0 !important;
+    }
+
+    /* Keep poster elements in their original positions */
+    #poster-logo {
+        position: absolute !important;
+    }
+
+    #poster-text {
+        position: absolute !important;
+    }
+
+    #qr-container {
+        display: flex !important;
+    }
+
+    #qr {
+        width: 300px !important;
+        height: 300px !important;
+    }
+
+    #qr > img,
+    #qr > canvas {
+        width: 250px !important;
+        height: 250px !important;
+    }
+
+    /* Remove rounded corners from all poster elements */
+    #poster-preview,
+    #poster-preview * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
