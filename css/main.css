@@ -120,6 +120,11 @@ input::placeholder {
     color: #777387;
 }
 
+input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
 select {
     cursor: pointer;
 }
