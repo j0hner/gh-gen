@@ -46,6 +46,7 @@ body {
 #editor {
     display: flex;
     align-items: center;
+
     justify-content: center;
     gap: 40px;
     max-width: 1200px;
@@ -250,7 +251,77 @@ select {
 
 @media (max-width: 500px) {
     body {
-        padding: 15px;
+        padding: 0px;
+    }
+
+    #poster-form {
+        padding: 22px;
+    }
+
+    .date-inputs {
+        flex-direction: column;
+    }
+
+    html, body {
+        width: 100vw;
+    }
+}
+
+@media (max-width: 450px) {
+    :root {
+        --poster-scale: .5
+    }
+    
+    body {
+        padding: 10px;
+    }
+
+    html, body {
+        width: 100vw;
+    }
+
+    #poster-form {
+        padding: 22px;
+    }
+
+    .date-inputs {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 400px) {
+    :root {
+        --poster-scale: .45
+    }
+    
+    body {
+        padding: 10px;
+    }
+
+    html, body {
+        width: 100vw;
+    }
+
+    #poster-form {
+        padding: 22px;
+    }
+
+    .date-inputs {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 350px) {
+    :root {
+        --poster-scale: .38
+    }
+    
+    body {
+        padding: 10px;
+    }
+
+    html, body {
+        width: 100vw;
     }
 
     #poster-form {

@@ -112,7 +112,7 @@ p {
     border-radius: 20px;
 }
 
-#qr > img {
+#qr > img, #qr > canvas {
     width: 250px;
     height: 250px;
 }
