@@ -1,16 +1,16 @@
 @font-face {
     font-family: "nudista-regular";
-    src: url("/fonts/nudista-reular.woff");
+    src: url("../fonts/nudista-reular.woff");
 }
 
 @font-face {
     font-family: "nudista-semibold";
-    src: url("/fonts/nudista-semiold.woff");
+    src: url("../fonts/nudista-semiold.woff");
 }
 
 @font-face {
     font-family: "nudista-bold";
-    src: url("/fonts/nudista-bold.woff");
+    src: url("../fonts/nudista-bold.woff");
 }
 
 :root {
